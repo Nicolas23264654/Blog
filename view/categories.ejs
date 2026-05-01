@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias</title>
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Título</th>
+              <th></th>
+              <% if (locals.isAdmin) { %><th>Ações</th><% } %>
+            </tr>
+          </thead>
+          <tbody>
+            <% categories.forEach(category => { %>
+            <tr>
+              <td><%= category.id %></td>
+              <td><%= category.titulo %></td>
+              <td><%= category.slug %></td>
+              <% if (locals.isAdmin) { %>
+              <td>
+                <a href="/admin/categories/edit/<%= category.id %>" class="btn btn-sm btn-warning">Editar</a>
+                <a href="/admin/categories/delete/<%= category.id %>" class="btn btn-sm btn-danger">Excluir</a>
+              </td>
+              <% } %>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
